@@ -37,4 +37,12 @@ public class ProductService {
         ProductEntity savedEntity = productRepository.save(productEntity);
         return modelMapper.map(savedEntity,ProductDto.class);
     }
+
+    public ProductDto update(Long id, ProductDto input) {
+        ProductEntity old = productRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Not found with id : "+id));
+        input.setId(id);
+        modelMapper.map(input,old);
+        ProductEntity saved = productRepository.save(old);
+        return modelMapper.map(saved,ProductDto.class);
+    }
 }
